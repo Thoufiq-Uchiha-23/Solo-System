@@ -5,6 +5,7 @@ import SessionWrapper from "@/components/SessionWrapper";
 import Navbar from "@/components/Navbar";
 import localFont from "next/font/local";
 
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -62,7 +63,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${solo.variable} ${vegawanty.variable} ${maghfirea.variable} ${satoshi.variable} ${wulkan.variable} ${aeonik.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <SessionWrapper>
           <Navbar />
           {children}

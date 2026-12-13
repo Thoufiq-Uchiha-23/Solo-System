@@ -13,6 +13,8 @@ import {
   dashPic,
 } from "../landing/index.js";
 import { ChevronsRight, Plus } from "lucide-react";
+import MotionProvider from "../components/MotionProvider.tsx";
+import * as motion from "motion/react-client";
 
 export const metadata: Metadata = {
   title: "Solo System - Turn your goals into quests",
@@ -122,136 +124,224 @@ const faqs = [
   },
 ];
 
+// animation variants
+export const viewport = { once: true } as const;
+
+// single elements
+export const fadeUp = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" } },
+} as const;
+
+export const slideLeft = {
+  hidden: { opacity: 0, x: -20 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
+} as const;
+
+export const slideRight = {
+  hidden: { opacity: 0, x: 20 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.7, ease: "easeOut" } },
+} as const;
+
+export const springUp = {
+  hidden: { opacity: 0, y: 64 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 140, damping: 14 },
+  },
+} as const;
+
+// parent that staggers its children
+export const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.3 } },
+} as const;
+
+// the three props every scroll animation repeats
+export const onScroll = {
+  initial: "hidden",
+  whileInView: "show",
+  viewport,
+} as const;
+
 export default async function LandingPage() {
   const session = await auth();
   if (session?.user) redirect("/dashboard");
 
   return (
-    <main className="relative overflow-x-hidden bg-slate-950 text-white">
-      {/* background glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#2355c1]/30 blur-3xl" />
-        <div className="absolute right-[-10rem] top-[40rem] h-[30rem] w-[30rem] rounded-full bg-[#042469]/60 blur-3xl" />
-        <div className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full bg-amber-500/10 blur-3xl" />
-      </div>
+    <MotionProvider>
+      <main className="relative overflow-x-hidden bg-slate-950 text-white h-auto">
+        {/* background glow */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#2355c1]/30 blur-3xl" />
+          <div className="absolute right-[-10rem] top-[40rem] h-[30rem] w-[30rem] rounded-full bg-[#042469]/60 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-[24rem] w-[24rem] rounded-full bg-amber-500/10 blur-3xl" />
+        </div>
 
-      <div className="h-auto bg-slate-950 text-white overflow-x-hidden">
-        {/* Hero Section */}
-        <section className="relative z-10 mx-auto text-center pt-[70px] md:pt-[100px] xl:pt-[150px] px-10 md:px-14 xl:px-20">
-          <div className="space-y-8 py-20">
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-black font-vega leading-tight">
-              <span className="bg-gradient-to-r from-blue-300 via-blue-400 to-blue-600 bg-clip-text text-transparent">
-                Level Up
-              </span>
-              <br />
-              <span className="text-white">Your Real Life</span>
-            </h2>
-            <p className="text-lg lg:text-xl text-white/50 font-aeo max-w-2xs md:max-w-2xl mx-auto">
-              Turn your goals into quests. Earn XP, gain ranks, and master your
-              life like an RPG. Every goal completed is your next level.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <Link
-                href="/register"
-                className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
+        <div className="h-auto bg-slate-950 text-white overflow-x-hidden">
+          {/* Hero Section */}
+          <section className="relative z-10 mx-auto text-center pt-[70px] md:pt-[100px] xl:pt-[150px] px-10 md:px-14 xl:px-20">
+            <div className="space-y-8 pt-20 pb-16">
+              <motion.h2
+                variants={fadeUp}
+                {...onScroll}
+                className="text-5xl overflow-clip md:text-6xl lg:text-7xl font-black font-vega leading-tight"
               >
-                Start Your Journey
-              </Link>
-
-              <Link
-                href="/login"
-                className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
+                <span className="bg-gradient-to-r from-blue-300 via-blue-400 to-blue-600 bg-clip-text text-transparent">
+                  Level Up
+                </span>
+                <br />
+                <span className="text-white">Your Real Life</span>
+              </motion.h2>
+              <motion.p
+                className="text-lg lg:text-xl text-white/50 font-aeo max-w-2xs md:max-w-2xl mx-auto"
+                variants={fadeUp}
+                {...onScroll}
               >
-                Already a Hunter?
-              </Link>
-            </div>
-          </div>
-        </section>
-      </div>
-      <div className="relative mx-auto px-10">
-        {/* HERO */}
-        <section className="flex-col items-center gap-12 py-10 lg:py-20 w-full xl:px-20">
-          <div className="mx-auto w-full md:max-w-3xl text-center md:px-10 md:py-20">
-            <h1 className="font-vega text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-              Turn your goals into quests, and level up for real.
-            </h1>
-            <p className="font-sato mt-6 text-lg lg:text-xl text-white/50 text-center">
-              Solo System breaks any goal into quests you can finish, gives you
-              XP for every one, and ranks you up from E to S.
-            </p>
-          </div>
+                Turn your goals into quests. Earn XP, gain ranks, and master
+                your life like an RPG. Every goal completed is your next level.
+              </motion.p>
 
-          <div className="px-0 xl:px-10 py-10">
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-0.5 md:p-2 shadow-2xl shadow-blue-950/60 backdrop-blur-xl">
-              <Image
-                src={dashPic}
-                alt="Solo System dashboard showing goals, level and XP"
-                className="rounded-2xl w-full h-auto"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURES */}
-        <section className="py-10 lg:py-20 xl:px-20">
-          <h2 className="font-vega text-4xl text-center font-bold md:text-5xl lg:text-6xl px-10 md:px-0">
-            Less planning. More doing.
-          </h2>
-          <p className="font-sato mt-3 text-lg lg:text-xl text-center text-zinc-300">
-            Four tools that take you from a vague goal to finished work, and
-            reward you on the way.
-          </p>
-
-          <div className="mt-16 space-y-24">
-            {showcase.map((f, i) => {
-              const flip = i % 2 === 1;
-              return (
-                <article
-                  key={f.title}
-                  className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
-                >
-                  <div className={flip ? "lg:order-2" : ""}>
-                    <h3 className="font-sato text-2xl font-semibold md:text-3xl lg:text-4xl xl:text-5xl">
-                      {f.title}
-                    </h3>
-                    <p className="font-sato mt-4 md:max-w-lg text-lg xl:text-xl text-slate-300">
-                      {f.body}
-                    </p>
-                    <ul className="font-sato font-light mt-6 space-y-3 text-slate-200">
-                      {f.points.map((p) => (
-                        <li key={p} className="flex items-center gap-3">
-                          <ChevronsRight className="w-10 h-10 md:w-4 md:h-4 text-blue-400" />
-                          <span>{p}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div
-                    className={`relative isolate ${flip ? "lg:order-1" : ""}`}
+              <motion.div
+                variants={fadeUp}
+                {...onScroll}
+                className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
+              >
+                <motion.div variants={slideLeft}>
+                  <Link
+                    href="/register"
+                    className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
                   >
-                    <div
-                      aria-hidden
-                      className={`absolute -inset-6 -z-10 rounded-full blur-3xl ${f.glow}`}
-                    />
-                    <div className="rounded-3xl border border-white/10 bg-white/5 p-0.5 md:p-2 shadow-2xl shadow-blue-950/60 backdrop-blur-xl">
-                      <Image
-                        src={f.image}
-                        alt={f.title}
-                        width={1600}
-                        height={1000}
-                        className="rounded-2xl"
-                      />
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+                    Start Your Journey
+                  </Link>
+                </motion.div>
 
-        {/* RANK LADDER */}
-        {/* <section className="py-16 px-20">
+                <motion.div variants={slideRight}>
+                  <Link
+                    href="/login"
+                    className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
+                  >
+                    Already a Hunter?
+                  </Link>
+                </motion.div>
+              </motion.div>
+            </div>
+          </section>
+        </div>
+        <div className="relative mx-auto px-10">
+          {/* HERO */}
+          <section className="flex-col items-center gap-12 py-10 lg:py-20 w-full xl:px-20">
+            <div className="mx-auto w-full md:max-w-3xl text-center md:px-10 md:py-20">
+              <motion.h1
+                className="font-vega text-4xl font-bold leading-tight md:text-5xl lg:text-6xl"
+                variants={fadeUp}
+                {...onScroll}
+              >
+                Turn your goals into quests, and level up for real.
+              </motion.h1>
+              <motion.p
+                className="font-sato mt-6 text-lg lg:text-xl text-white/50 text-center"
+                variants={fadeUp}
+                {...onScroll}
+              >
+                Solo System breaks any goal into quests you can finish, gives
+                you XP for every one, and ranks you up from E to S.
+              </motion.p>
+            </div>
+
+            <div className="px-0 xl:px-10 py-10">
+              <motion.div
+                className="rounded-3xl border border-white/10 bg-white/5 p-0.5 md:p-2 shadow-2xl shadow-blue-950/60 backdrop-blur-xl"
+                variants={fadeUp}
+                {...onScroll}
+              >
+                <Image
+                  src={dashPic}
+                  alt="Solo System dashboard showing goals, level and XP"
+                  className="rounded-2xl w-full h-auto"
+                />
+              </motion.div>
+            </div>
+          </section>
+
+          {/* FEATURES */}
+          <section className="py-10 lg:py-20 xl:px-20">
+            <motion.h2
+              className="font-vega text-4xl text-center font-bold md:text-5xl lg:text-6xl px-10 md:px-0"
+              variants={fadeUp}
+              {...onScroll}
+            >
+              Less planning. More doing.
+            </motion.h2>
+            <motion.p
+              className="font-sato mt-3 text-lg lg:text-xl text-center text-zinc-300"
+              variants={fadeUp}
+              {...onScroll}
+            >
+              Four tools that take you from a vague goal to finished work, and
+              reward you on the way.
+            </motion.p>
+
+            <div className="mt-16 space-y-24">
+              {showcase.map((f, i) => {
+                const flip = i % 2 === 1;
+                return (
+                  <motion.article
+                    key={f.title}
+                    className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
+                    variants={container}
+                    {...onScroll}
+                  >
+                    <motion.div
+                      className={flip ? "lg:order-2" : ""}
+                      variants={flip ? slideRight : slideLeft}
+                      {...onScroll}
+                    >
+                      <h3 className="font-sato text-2xl font-semibold md:text-3xl lg:text-4xl xl:text-5xl">
+                        {f.title}
+                      </h3>
+                      <p className="font-sato mt-4 md:max-w-lg text-lg xl:text-xl text-slate-300">
+                        {f.body}
+                      </p>
+                      <ul className="font-sato font-light mt-6 space-y-3 text-slate-200">
+                        {f.points.map((p) => (
+                          <li key={p} className="flex items-center gap-3">
+                            <ChevronsRight className="w-10 h-10 md:w-4 md:h-4 text-blue-400" />
+                            <span>{p}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                    <div
+                      className={`relative isolate ${flip ? "lg:order-1" : ""}`}
+                    >
+                      <div
+                        aria-hidden
+                        className={`absolute -inset-6 -z-10 rounded-full blur-3xl ${f.glow}`}
+                      />
+                      <motion.div
+                        className="rounded-3xl border border-white/10 bg-white/5 p-0.5 md:p-2 shadow-2xl shadow-blue-950/60 backdrop-blur-xl"
+                        variants={flip ? slideRight : slideLeft}
+                        {...onScroll}
+                      >
+                        <Image
+                          src={f.image}
+                          alt={f.title}
+                          width={1600}
+                          height={1000}
+                          className="rounded-2xl"
+                        />
+                      </motion.div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* RANK LADDER */}
+          {/* <section className="py-16 px-20">
           <h2 className="font-vega text-4xl text-center font-bold sm:text-5xl lg:text-6xl">
             Level up your Rank
           </h2>
@@ -280,66 +370,96 @@ export default async function LandingPage() {
           </div>
         </section> */}
 
-        {/* FAQ */}
-        <section className="py-10 md:py-16 xl:px-20">
-          <h2 className="font-vega text-4xl md:text-5xl lg:text-6xl text-center font-bold">
-            FAQ
-          </h2>
-          <div className="mt-10 xl:px-20 space-y-3">
-            {faqs.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border-[.2px] border-white/10 bg-white/5 px-2 md:px-6 py-4 backdrop-blur-xl open:bg-white/10"
+          {/* FAQ */}
+          <section className="py-10 md:py-16 xl:px-20">
+            <motion.h2
+              className="font-vega text-4xl md:text-5xl lg:text-6xl text-center font-bold"
+              variants={fadeUp}
+              {...onScroll}
+            >
+              FAQ
+            </motion.h2>
+            <motion.div
+              className="mt-10 xl:px-20 space-y-3"
+              variants={container}
+              {...onScroll}
+            >
+              {faqs.map((f) => (
+                <motion.details
+                  key={f.q}
+                  variants={fadeUp}
+                  className="group rounded-2xl border-[.2px] border-white/10 bg-white/5 px-2 md:px-6 py-4 backdrop-blur-xl open:bg-white/10"
+                >
+                  <summary className="font-sato flex cursor-pointer list-none items-center justify-between gap-4 text-xl transition-all active:scale-95 duration-300 font-semibold [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <span
+                      aria-hidden
+                      className="text-2xl text-blue-500 transition-transform group-open:rotate-45 duration-300"
+                    >
+                      <Plus />
+                    </span>
+                  </summary>
+                  <p className="font-sato mt-3 text-slate-300">{f.a}</p>
+                </motion.details>
+              ))}
+            </motion.div>
+          </section>
+
+          {/* FINAL CTA */}
+          <section className="py-10 md:py-16 xl:px-20">
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2355c1]/30 to-[#042469]/30 p-10 text-center backdrop-blur-xl sm:p-16">
+              <motion.h2
+                className="font-vega text-4xl md:text-5xl lg:text-6xl font-bold"
+                variants={fadeUp}
+                {...onScroll}
               >
-                <summary className="font-sato flex cursor-pointer list-none items-center justify-between gap-4 text-xl transition-all active::scale-95 duration-300 font-semibold [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span
-                    aria-hidden
-                    className="text-2xl text-blue-500 transition-transform group-open:rotate-45 duration-300"
+                Your first quest is one goal away
+              </motion.h2>
+              <motion.p
+                className="font-sato mx-auto mt-4 font-extralight text-lg md:text-xl lg:text-2xl text-slate-300"
+                variants={fadeUp}
+                {...onScroll}
+              >
+                Create an account, add a goal, and let Solo System draft the
+                quests.
+              </motion.p>
+              <motion.div
+                className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
+                variants={fadeUp}
+                {...onScroll}
+              >
+                <motion.div variants={slideLeft} {...onScroll}>
+                  <Link
+                    href="/register"
+                    className="px-4 md:px-8 py-4 text-lg md:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
                   >
-                    <Plus />
-                  </span>
-                </summary>
-                <p className="font-sato mt-3 text-slate-300">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+                    Join Now
+                  </Link>
+                </motion.div>
 
-        {/* FINAL CTA */}
-        <section className="py-10 md:py-16 xl:px-20">
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2355c1]/30 to-[#042469]/30 p-10 text-center backdrop-blur-xl sm:p-16">
-            <h2 className="font-vega text-4xl md:text-5xl lg:text-6xl font-bold">
-              Your first quest is one goal away
-            </h2>
-            <p className="font-sato mx-auto mt-4 font-extralight text-lg md:text-xl lg:text-2xl text-slate-300">
-              Create an account, add a goal, and let Solo System draft the
-              quests.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <Link
-                href="/register"
-                className="px-4 md:px-8 py-4 text-lg md:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
-              >
-                Join Now
-              </Link>
-
-              <Link
-                href="/login"
-                className="px-4 md:px-8 py-4 text-lg md:text-xl font-extralight font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
-              >
-                Login Here
-              </Link>
+                <motion.div variants={slideRight} {...onScroll}>
+                  <Link
+                    href="/login"
+                    className="px-4 md:px-8 py-4 text-lg md:text-xl font-extralight font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
+                  >
+                    Login Here
+                  </Link>
+                </motion.div>
+              </motion.div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* FOOTER */}
-        <footer className="font-sato flex flex-wrap items-center justify-center md:justify-between gap-4 border-t border-white/10 py-8 text-sm md:text-base lg:text-lg text-slate-400">
-          <p>Built by Thoufiq. Inspired by Solo Leveling.</p>
-          <p>Solo System &copy; 2026. Level up your real life.</p>
-        </footer>
-      </div>
-    </main>
+          {/* FOOTER */}
+          <motion.footer
+            variants={fadeUp}
+            {...onScroll}
+            className="font-sato flex flex-wrap items-center justify-center md:justify-between gap-4 border-t border-white/10 py-8 text-sm md:text-base lg:text-lg text-slate-400"
+          >
+            <p>Built by Thoufiq. Inspired by Solo Leveling.</p>
+            <p>Solo System &copy; 2026. Level up your real life.</p>
+          </motion.footer>
+        </div>
+      </main>
+    </MotionProvider>
   );
 }
