@@ -171,7 +171,7 @@ export default async function LandingPage() {
 
   return (
     <MotionProvider>
-      <main className="relative overflow-x-hidden bg-slate-950 text-white h-auto">
+      <main className="relative overflow-x-hidden bg-slate-950 text-white">
         {/* background glow */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#2355c1]/30 blur-3xl" />
@@ -182,7 +182,7 @@ export default async function LandingPage() {
         <div className="h-auto bg-slate-950 text-white overflow-x-hidden">
           {/* Hero Section */}
           <section className="relative z-10 mx-auto text-center pt-[70px] md:pt-[100px] xl:pt-[150px] px-10 md:px-14 xl:px-20">
-            <div className="space-y-8 pt-20 pb-16">
+            <div className="space-y-8 pt-14 md:pt-20 pb-16">
               <motion.h2
                 variants={fadeUp}
                 {...onScroll}
@@ -195,7 +195,7 @@ export default async function LandingPage() {
                 <span className="text-white">Your Real Life</span>
               </motion.h2>
               <motion.p
-                className="text-lg lg:text-xl text-white/50 font-aeo max-w-2xs md:max-w-2xl mx-auto"
+                className="text-base lg:text-xl text-white/50 font-aeo max-w-2xs md:max-w-2xl mx-auto"
                 variants={fadeUp}
                 {...onScroll}
               >
@@ -206,7 +206,7 @@ export default async function LandingPage() {
               <motion.div
                 variants={fadeUp}
                 {...onScroll}
-                className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
+                className="flex flex-col md:flex-row gap-10 md:gap-4 justify-center md:pt-8 "
               >
                 <motion.div variants={slideLeft}>
                   <Link
@@ -424,7 +424,7 @@ export default async function LandingPage() {
                 quests.
               </motion.p>
               <motion.div
-                className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
+                className="flex flex-col sm:flex-row gap-10 md:gap-4 justify-center pt-8"
                 variants={fadeUp}
                 {...onScroll}
               >
