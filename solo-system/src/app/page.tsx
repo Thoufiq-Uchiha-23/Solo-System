@@ -13,7 +13,7 @@ import {
   dashPic,
 } from "../landing/index.js";
 import { ChevronsRight, Plus } from "lucide-react";
-import MotionProvider from "../components/MotionProvider.tsx";
+import MotionProvider from "@/components/MotionProvider";
 import * as motion from "motion/react-client";
 
 export const metadata: Metadata = {
@@ -195,7 +195,7 @@ export default async function LandingPage() {
                 <span className="text-white">Your Real Life</span>
               </motion.h2>
               <motion.p
-                className="text-base lg:text-xl text-white/50 font-aeo max-w-2xs md:max-w-2xl mx-auto"
+                className="text-base lg:text-xl text-white/50 font-aeo md:max-w-2xl mx-auto"
                 variants={fadeUp}
                 {...onScroll}
               >
@@ -206,12 +206,12 @@ export default async function LandingPage() {
               <motion.div
                 variants={fadeUp}
                 {...onScroll}
-                className="flex flex-col md:flex-row gap-10 md:gap-4 justify-center md:pt-8 "
+                className="flex flex-wrap md:flex-nowrap gap-10 md:gap-4 justify-center md:pt-8 "
               >
                 <motion.div variants={slideLeft}>
                   <Link
                     href="/register"
-                    className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
+                    className="px-4 md:px-6 lg:px-8 py-3 md:py-4 text-base md:text-lg lg:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
                   >
                     Start Your Journey
                   </Link>
@@ -220,7 +220,7 @@ export default async function LandingPage() {
                 <motion.div variants={slideRight}>
                   <Link
                     href="/login"
-                    className="px-4 md:px-6 lg:px-8 py-4 text-lg lg:text-xl font-medium font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
+                    className="px-4 md:px-6 lg:px-8 py-3 md:py-4 text-base md:text-lg lg:text-xl font-medium font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
                   >
                     Already a Hunter?
                   </Link>
@@ -229,7 +229,7 @@ export default async function LandingPage() {
             </div>
           </section>
         </div>
-        <div className="relative mx-auto px-10">
+        <div className="relative mx-auto px-7 md:px-10">
           {/* HERO */}
           <section className="flex-col items-center gap-12 py-10 lg:py-20 w-full xl:px-20">
             <div className="mx-auto w-full md:max-w-3xl text-center md:px-10 md:py-20">
@@ -241,7 +241,7 @@ export default async function LandingPage() {
                 Turn your goals into quests, and level up for real.
               </motion.h1>
               <motion.p
-                className="font-sato mt-6 text-lg lg:text-xl text-white/50 text-center"
+                className="font-sato pt-6 text-base md:text-lg lg:text-xl text-white/50 text-center"
                 variants={fadeUp}
                 {...onScroll}
               >
@@ -283,7 +283,7 @@ export default async function LandingPage() {
               reward you on the way.
             </motion.p>
 
-            <div className="mt-16 space-y-24">
+            <div className="pt-16 space-y-24">
               {showcase.map((f, i) => {
                 const flip = i % 2 === 1;
                 return (
@@ -301,10 +301,10 @@ export default async function LandingPage() {
                       <h3 className="font-sato text-2xl font-semibold md:text-3xl lg:text-4xl xl:text-5xl">
                         {f.title}
                       </h3>
-                      <p className="font-sato mt-4 md:max-w-lg text-lg xl:text-xl text-slate-300">
+                      <p className="font-sato pt-4 md:max-w-lg text-lg xl:text-xl text-slate-300">
                         {f.body}
                       </p>
-                      <ul className="font-sato font-light mt-6 space-y-3 text-slate-200">
+                      <ul className="font-sato font-light pt-6 space-y-3 text-slate-200">
                         {f.points.map((p) => (
                           <li key={p} className="flex items-center gap-3">
                             <ChevronsRight className="w-10 h-10 md:w-4 md:h-4 text-blue-400" />
@@ -380,7 +380,7 @@ export default async function LandingPage() {
               FAQ
             </motion.h2>
             <motion.div
-              className="mt-10 xl:px-20 space-y-3"
+              className="pt-10 xl:px-20 space-y-3"
               variants={container}
               {...onScroll}
             >
@@ -391,7 +391,9 @@ export default async function LandingPage() {
                   className="group rounded-2xl border-[.2px] border-white/10 bg-white/5 px-2 md:px-6 py-4 backdrop-blur-xl open:bg-white/10"
                 >
                   <summary className="font-sato flex cursor-pointer list-none items-center justify-between gap-4 text-xl transition-all active:scale-95 duration-300 font-semibold [&::-webkit-details-marker]:hidden">
-                    {f.q}
+                    <h3 className="font-sato text-lg md:text-xl lg:text-2xl text-white">
+                      {f.q}
+                    </h3>
                     <span
                       aria-hidden
                       className="text-2xl text-blue-500 transition-transform group-open:rotate-45 duration-300"
@@ -399,7 +401,7 @@ export default async function LandingPage() {
                       <Plus />
                     </span>
                   </summary>
-                  <p className="font-sato mt-3 text-slate-300">{f.a}</p>
+                  <p className="font-sato pt-3 text-slate-300">{f.a}</p>
                 </motion.details>
               ))}
             </motion.div>
@@ -407,7 +409,7 @@ export default async function LandingPage() {
 
           {/* FINAL CTA */}
           <section className="py-10 md:py-16 xl:px-20">
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2355c1]/30 to-[#042469]/30 p-10 text-center backdrop-blur-xl sm:p-16">
+            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2355c1]/30 to-[#042469]/30 p-10 text-center backdrop-blur-xl px-7 md:p-16">
               <motion.h2
                 className="font-vega text-4xl md:text-5xl lg:text-6xl font-bold"
                 variants={fadeUp}
@@ -416,7 +418,7 @@ export default async function LandingPage() {
                 Your first quest is one goal away
               </motion.h2>
               <motion.p
-                className="font-sato mx-auto mt-4 font-extralight text-lg md:text-xl lg:text-2xl text-slate-300"
+                className="font-sato mx-auto pt-4 font-extralight text-lg md:text-xl lg:text-2xl text-slate-300"
                 variants={fadeUp}
                 {...onScroll}
               >
@@ -424,14 +426,14 @@ export default async function LandingPage() {
                 quests.
               </motion.p>
               <motion.div
-                className="flex flex-col sm:flex-row gap-10 md:gap-4 justify-center pt-8"
+                className="flex flex-wrap md:flex-nowrap gap-10 md:gap-4 justify-center pt-8"
                 variants={fadeUp}
                 {...onScroll}
               >
                 <motion.div variants={slideLeft} {...onScroll}>
                   <Link
                     href="/register"
-                    className="px-4 md:px-8 py-4 text-lg md:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
+                    className="px-4 md:px-8 py-3 md:py-4 text-base md:text-xl font-medium font-aeo bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] rounded-l-3xl rounded-r-3xl rounded-bl-lg transition-all transform hover:scale-105 active:scale-95 duration-300"
                   >
                     Join Now
                   </Link>
@@ -440,7 +442,7 @@ export default async function LandingPage() {
                 <motion.div variants={slideRight} {...onScroll}>
                   <Link
                     href="/login"
-                    className="px-4 md:px-8 py-4 text-lg md:text-xl font-extralight font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
+                    className="px-4 md:px-8 py-3 md:py-4 text-base md:text-xl font-extralight font-aeo border border-white/20 hover:border-white/40 rounded-l-3xl rounded-tr-3xl rounded-br-lg backdrop-blur-sm hover:bg-white/5 transition-all"
                   >
                     Login Here
                   </Link>
