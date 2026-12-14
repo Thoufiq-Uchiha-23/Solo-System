@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { LogOut, User, Home, House, CircleUserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import MotionProvider from "../components/MotionProvider.tsx";
+import MotionProvider from "@/components/MotionProvider";
 import * as motion from "motion/react-client";
 
 const NAV_LINKS = [
