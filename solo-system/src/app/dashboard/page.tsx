@@ -7,7 +7,7 @@ import { getRank, xpProgressInCurrentLevel } from "@/lib/leveling";
 import { auth } from "@/lib/auth";
 import { DashboardClient } from "@/components/DashboardClient";
 import { searchVideos } from "@/lib/youtube";
-import { ProfileEditClient } from "@/components/ProfileEditClient";
+import { GoalSearch } from "@/components/GoalSearch";
 
 async function createGoal(formData: FormData) {
   "use server";
@@ -35,13 +35,29 @@ async function createGoal(formData: FormData) {
   revalidatePath("/dashboard");
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
+  // search feature
+  const { q } = await searchParams;
+  const query = (q ?? "").trim();
+
   const user = await prisma.user.findUnique({ where: { id: session.user.id } });
   const goals = await prisma.goal.findMany({
-    where: { userId: session.user.id },
+    where: {
+      userId: session.user.id,
+      ...(query && {
+        OR: [
+          { title: { contains: query, mode: "insensitive" } },
+          { description: { contains: query, mode: "insensitive" } },
+        ],
+      }),
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -107,10 +123,14 @@ export default async function DashboardPage() {
         <div className="mt-12">
           <h2 className="text-4xl font-bold font-vega pb-4">Your Goals</h2>
 
+          {(goals.length > 0 || query) && <GoalSearch initialQuery={query} />}
+
           {goals.length === 0 ? (
             <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-8 text-center">
               <p className="text-slate-400">
-                No goals yet - create one above to begin your journey.
+                {query
+                  ? `No goals match "${query}".`
+                  : "No goals yet - create one above to begin your journey."}
               </p>
             </div>
           ) : (
