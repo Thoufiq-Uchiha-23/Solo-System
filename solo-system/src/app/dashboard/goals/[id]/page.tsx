@@ -205,8 +205,8 @@ export default async function GoalDetailPage({
               </summary>
               <form action={deleteGoal.bind(null, goal.id)} className="mt-4">
                 <p className="text-slate-400 text-sm mb-3">
-                  This also deletes all its quests and can't be undone. XP
-                  you've already earned is kept.
+                  This also deletes all its quests and can&apos;t be undone. XP
+                  you&apos;ve already earned is kept.
                 </p>
                 <button
                   type="submit"
