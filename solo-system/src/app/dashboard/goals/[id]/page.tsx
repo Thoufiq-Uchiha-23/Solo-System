@@ -85,6 +85,43 @@ async function completeQuest(questId: string, goalId: string) {
   revalidatePath(`/dashboard/goals/${goalId}`);
 }
 
+async function updateGoal(goalId: string, formData: FormData) {
+  "use server";
+  const session = await auth();
+  if (!session?.user?.id) return;
+
+  const title = (formData.get("title") as string)?.trim();
+  const description = ((formData.get("description") as string) ?? "").trim();
+  if (!title) return;
+
+  await prisma.goal.updateMany({
+    where: { id: goalId, userId: session.user.id },
+    data: { title, description },
+  });
+
+  revalidatePath(`/dashboard/goals/${goalId}`);
+  revalidatePath("/dashboard");
+}
+
+async function deleteGoal(goalId: string) {
+  "use server";
+  const session = await auth();
+  if (!session?.user?.id) return;
+
+  await prisma.$transaction([
+    prisma.quest.deleteMany({
+      where: { goalId, goal: { userId: session.user.id } },
+    }),
+    prisma.goal.deleteMany({
+      where: { id: goalId, userId: session.user.id },
+    }),
+  ]);
+
+  revalidatePath("/dashboard");
+  revalidatePath("/profile");
+  redirect("/dashboard");
+}
+
 export default async function GoalDetailPage({
   params,
 }: {
@@ -124,10 +161,62 @@ export default async function GoalDetailPage({
 
         {/* Goal Header */}
         <div className="mb-8 font-aeo">
-          <h1 className="text-3xl md:text-4xl font-bold capitalize mb-2">{goal.title}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold capitalize mb-2">
+            {goal.title}
+          </h1>
           {goal.description && (
             <p className="text-slate-400 text-lg">{goal.description}</p>
           )}
+          {/* Edit / Delete */}
+          <div className="mb-8 font-aeo space-y-3">
+            <details className="bg-slate-900 rounded-lg p-4">
+              <summary className="cursor-pointer text-slate-300 hover:text-white">
+                Edit goal
+              </summary>
+              <form
+                action={updateGoal.bind(null, goal.id)}
+                className="mt-4 space-y-3"
+              >
+                <input
+                  name="title"
+                  defaultValue={goal.title}
+                  required
+                  className="w-full bg-slate-800 rounded-3xl px-4 py-2 text-white focus:outline-none focus:border-[#2355c1] transition-colors"
+                />
+                <textarea
+                  name="description"
+                  defaultValue={goal.description ?? ""}
+                  rows={3}
+                  placeholder="Description (optional)"
+                  className="w-full bg-slate-800 rounded-2xl px-4 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-[#2355c1] transition-colors"
+                />
+                <button
+                  type="submit"
+                  className="bg-gradient-to-r from-[#2355c1] to-[#042469] hover:from-[#376cdf] hover:to-[#0740b9] text-white font-semibold px-4 py-2 rounded-l-3xl rounded-tr-3xl rounded-br-lg transition-all"
+                >
+                  Save
+                </button>
+              </form>
+            </details>
+
+            <details className="bg-slate-900 rounded-lg p-4">
+              <summary className="cursor-pointer text-red-400 hover:text-red-300">
+                Delete goal
+              </summary>
+              <form action={deleteGoal.bind(null, goal.id)} className="mt-4">
+                <p className="text-slate-400 text-sm mb-3">
+                  This also deletes all its quests and can't be undone. XP
+                  you've already earned is kept.
+                </p>
+                <button
+                  type="submit"
+                  className="bg-red-600/20 hover:bg-red-600/30 text-red-400 px-4 py-2 rounded-lg transition-colors"
+                >
+                  Yes, delete this goal
+                </button>
+              </form>
+            </details>
+          </div>
         </div>
 
         {/* Progress Bar */}
@@ -260,7 +349,9 @@ export default async function GoalDetailPage({
       {/* YOUTUBE RECOMMENDATIONS VIDEOS */}
       <div className="md:pt-10 font-aeo px-5 py-7 md:py-10 md:px-10 lg:px-20">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-3xl md:text-4xl font-bold font-vega uppercase">Resources</h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-vega uppercase">
+            Resources
+          </h2>
           <RefreshVideosButton goalId={goal.id} />
         </div>
 
@@ -285,8 +376,12 @@ export default async function GoalDetailPage({
                   className="w-full aspect-video object-cover"
                 />
                 <div className="p-3 w-full">
-                  <p className="text-lg lg:text-xl text-white line-clamp-2">{v.title}</p>
-                  <p className="text-sm lg:text-lg mb-auto text-slate-500">{v.channel}</p>
+                  <p className="text-lg lg:text-xl text-white line-clamp-2">
+                    {v.title}
+                  </p>
+                  <p className="text-sm lg:text-lg mb-auto text-slate-500">
+                    {v.channel}
+                  </p>
                 </div>
               </a>
             ))}
